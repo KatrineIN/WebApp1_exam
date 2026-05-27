@@ -4,8 +4,7 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import API from "../API.js";
 
-// Create the context. The default value (null) is only used if a component
-// reads from the context without a provider above it (shouldn't happen).
+// Create the context
 const AuthContext = createContext(null);
 
 // Provider component. Wrap the app in this so all children can use useAuth().
@@ -19,8 +18,8 @@ export function AuthProvider({ children }) {
   // This restores login state after a page refresh.
   useEffect(() => {
     API.getUserInfo()
-      .then((u) => setUser(u))
-      .catch(() => setUser(null)) // not logged in — that's fine
+      .then((u) => setUser(u)) // if loged in, set user
+      .catch(() => setUser(null)) // not logged in, set user = null
       .finally(() => setLoading(false));
   }, []);
 
@@ -37,9 +36,10 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  // The value object exposed to consumers.
+  // The value object exposed to consumer
   const value = { user, loading, login, logout };
 
+  // gives all children components access to vaule
   return (
     <AuthContext.Provider value={value}>
       {children}

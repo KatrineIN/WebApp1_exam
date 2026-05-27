@@ -1,6 +1,4 @@
 // API module — wraps all HTTP calls to the Express server.
-// Components should import these functions instead of calling fetch directly.
-// Keeps networking details in one place.
 
 const SERVER_URL = "http://localhost:3001";
 
@@ -8,17 +6,18 @@ const SERVER_URL = "http://localhost:3001";
 // Throws an error if the response is not ok, so callers can use try/catch.
 async function handleResponse(response) {
   if (response.ok) {
+    const text = await response.text(); //read body as text
     // Some endpoints return empty bodies (e.g. logout). Try to parse JSON, fall back to null.
-    const text = await response.text();
-    return text ? JSON.parse(text) : null;
-  } else {
+    return text ? JSON.parse(text) : null;  
+  } 
+  else {
     // Try to extract an error message from the server response.
     const errorBody = await response.json().catch(() => ({ error: "Unknown error" }));
     throw new Error(errorBody.error || "Request failed");
   }
 }
 
-/* === Authentication APIs === */
+/* Authentication APIs  */
 
 // Log in a user. Returns the user object on success, throws on failure.
 async function logIn(credentials) {
@@ -48,7 +47,7 @@ async function logOut() {
   return handleResponse(response);
 }
 
-// === TODO EXAM: Add exam-specific API functions below ===
+//  TODO EXAM: Add exam-specific API functions below 
 // Example:
 // async function getItems() {
 //   const response = await fetch(SERVER_URL + "/api/items", { credentials: "include" });

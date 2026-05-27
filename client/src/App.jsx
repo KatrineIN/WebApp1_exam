@@ -16,9 +16,9 @@ function MainPage() {
     <div>
       <h2>Home</h2>
       {user ? (
-        <p>Logged in as {user.name} ({user.email})</p>
+        <p>Logged in as <strong>{user.name}</strong> ({user.email})</p>
       ) : (
-        <p>You are not logged in. <a href="/login">Log in</a> to access the app.</p>
+        <p>You are not logged in. Click <strong>Login</strong> in the navbar to access the app.</p>
       )}
     </div>
   );
@@ -38,19 +38,19 @@ function App() {
     <AuthProvider>
       <Routes>
         <Route element={<PageLayout />}>
-          {/* Public route */}
-          <Route path="/login" element={<LoginForm />} />
+            {/* Public route */}
+            <Route path="/login" element={<LoginForm />} />
 
-          {/* Home route — currently open to all, but you can wrap with ProtectedRoute */}
-          <Route path="/" element={<MainPage />} />
+            {/* Home route — currently open to all, but you can wrap with ProtectedRoute */}
+            <Route path="/" element={<MainPage />} />
 
-          {/* TODO EXAM: add protected routes like:
-              <Route path="/items" element={
-                <ProtectedRoute><ItemsPage /></ProtectedRoute>
-              } />
-          */}
+            {/* TODO EXAM: add protected routes like:
+                <Route path="/items" element={
+                  <ProtectedRoute><ItemsPage /></ProtectedRoute>
+                } />
+            */}
 
-          {/* 404 — must be last */}
+            {/* 404 — must be last */}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { Container, Row, Col, Form, Button, Alert } from "react-bootstrap";
 import { useAuth } from "../contexts/AuthContext.jsx";
 
 function LoginForm() {
@@ -41,38 +42,54 @@ function LoginForm() {
     }
   };
 
-  return (
-    <div className="login-form">
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
 
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
+return (
+    <Container className="mt-4">
+      <Row className="justify-content-md-center">
+        <Col md={5}>
+          <h2 className="mb-3">Login</h2>
 
-        {errorMessage && <p className="error">{errorMessage}</p>}
+          {/* Show error message if present */}
+          {errorMessage && (
+            <Alert
+              variant="danger"
+              dismissible
+              onClose={() => setErrorMessage("")}
+            >
+              {errorMessage}
+            </Alert>
+          )}
 
-        <button type="submit">Log In</button>
-      </form>
-    </div>
+          <Form onSubmit={handleSubmit}>
+            <Form.Group className="mb-3" controlId="email">
+              <Form.Label>Email</Form.Label>
+              <Form.Control
+                type="email"
+                value={email}
+                placeholder="example@test.com"
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </Form.Group>
+
+            <Form.Group className="mb-3" controlId="password">
+              <Form.Label>Password</Form.Label>
+              <Form.Control
+                type="password"
+                value={password}
+                placeholder="Enter your password"
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </Form.Group>
+
+            <Button type="submit" variant="primary">
+              Log In
+            </Button>
+          </Form>
+        </Col>
+      </Row>
+    </Container>
   );
 }
-
 export default LoginForm;

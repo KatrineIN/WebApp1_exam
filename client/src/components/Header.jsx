@@ -2,6 +2,7 @@
 // Displays the logged-in user's name when authenticated.
 
 import { Link, useNavigate } from "react-router";
+import { Navbar, Container, Button, Nav } from "react-bootstrap";
 import { useAuth } from "../contexts/AuthContext.jsx";
 
 function Header() {
@@ -11,33 +12,42 @@ function Header() {
   const handleLogout = async () => {
     try {
       await logout();
-      navigate("/login"); // redirect to login page after logout
+      //navigate("/login"); // redirect to login page after logout
     } catch (err) {
       console.error("Logout failed:", err);
     }
   };
 
   return (
-    <header className="app-header">
-      {/* App title — clicking it returns to home */}
-      <Link to="/" className="app-title">
-        <h1>WA1 Exam Project</h1>
-      </Link>
+    <Navbar bg="light" variant="light" expand="lg">
+      <Container>
+        {/* App title (clickable, returns to home) */}
+        <Navbar.Brand as={Link} to="/">
+          WA1 Exam Project
+        </Navbar.Brand>
 
-      {/* Right side: login status */}
-      <nav>
-        {user ? (
-          // Logged in: show username and logout button
-          <>
-            <span>Welcome, {user.name}</span>
-            <button onClick={handleLogout}>Logout</button>
-          </>
-        ) : (
-          // Logged out: show login link
-          <Link to="/login">Login</Link>
-        )}
-      </nav>
-    </header>
+        {/* Right side: login status */}
+        <Nav className="ms-auto align-items-center">
+          {user ? (
+            <>
+              <Navbar.Text className="me-3">
+                Welcome, <strong>{user.name}</strong>
+              </Navbar.Text>
+              <Button variant="outline-dark" onClick={handleLogout}>
+                Logout
+              </Button>
+            </>
+          ) : (
+            <Button
+              variant="outline-dark"
+              onClick={() => navigate("/login")}
+            >
+              Login
+            </Button>
+          )}
+        </Nav>
+      </Container>
+    </Navbar>
   );
 }
 

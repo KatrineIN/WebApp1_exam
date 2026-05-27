@@ -14,7 +14,7 @@ export const getUserById = (id) => {
       } else if (row === undefined) {
         resolve(false); // if user not found
       } else {
-        resolve(row);
+        resolve(row); //
       }
     });
   });
@@ -27,11 +27,12 @@ export const getUserById = (id) => {
 export const getUserByCredentials = (email, password) => {
   return new Promise((resolve, reject) => {
     const sql = "SELECT * FROM users WHERE email = ?";
+
     db.get(sql, [email], (err, row) => {
       if (err) {
         reject(err);
       } else if (row === undefined) {
-        resolve(false);
+        resolve(false); // if user not found
       } else {
         // Build user object for the session — exclude hash and salt.
         const user = { id: row.id, email: row.email, name: row.name };
